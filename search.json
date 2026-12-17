@@ -1,0 +1,156 @@
+[
+  {
+    "objectID": "projects/sql-data-warehouse/index.html",
+    "href": "projects/sql-data-warehouse/index.html",
+    "title": "Modern SQL Data Warehouse",
+    "section": "",
+    "text": "GitHub repo Dashboard (coming soon)"
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#business-problem",
+    "href": "projects/sql-data-warehouse/index.html#business-problem",
+    "title": "Modern SQL Data Warehouse",
+    "section": "Business problem",
+    "text": "Business problem\nSales data lives in a CRM, while customer demographics, locations and the product catalogue live in an ERP. Each system has its own keys, formats and data quality problems, so any report that needs both means manual reconciliation in Excel. The business needs one consolidated, cleaned model that analysts and BI tools can query directly."
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#data",
+    "href": "projects/sql-data-warehouse/index.html#data",
+    "title": "Modern SQL Data Warehouse",
+    "section": "Data",
+    "text": "Data\n\n\n\n\n\n\n\n\nSource\nTables\nNotes\n\n\n\n\nCRM\ncust_info, prd_info, sales_details\nCustomer master, product history, order lines\n\n\nERP\nCUST_AZ12, LOC_A101, PX_CAT_G1V2\nBirth date and gender, country, product categories\n\n\n\nData quality issues found and fixed in the Silver layer\n\nLeading and trailing spaces in names and codes\nCoded values (M, F, S, R) instead of readable labels, and inconsistent country codes (US, USA, DE)\nDates stored as integers, including zeros and malformed values\nSales amounts that didn’t equal price × quantity, plus negative or missing prices\nDuplicate customer records, resolved by keeping the latest"
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#architecture",
+    "href": "projects/sql-data-warehouse/index.html#architecture",
+    "title": "Modern SQL Data Warehouse",
+    "section": "Architecture",
+    "text": "Architecture\n\n\n\nData flow: source CSVs land in Bronze, are cleaned in Silver and modeled in Gold\n\n\n\n\n\n\n\n\n\n\nLayer\nPurpose\nObject type\n\n\n\n\nBronze\nRaw copy of source files, no changes\nTables\n\n\nSilver\nCleaned, standardised and de-duplicated\nTables, loaded by silver.load_silver\n\n\nGold\nBusiness-ready star schema\nViews"
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#data-model",
+    "href": "projects/sql-data-warehouse/index.html#data-model",
+    "title": "Modern SQL Data Warehouse",
+    "section": "Data model",
+    "text": "Data model\n\n\n\nGold layer star schema\n\n\n\ngold.dim_customers: one row per customer, combining CRM and ERP attributes. CRM is the master for gender, with ERP as fallback.\ngold.dim_products: current products only, enriched with category and sub-category.\ngold.fact_sales: one row per order line, linked to both dimensions by surrogate keys."
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#build-highlights",
+    "href": "projects/sql-data-warehouse/index.html#build-highlights",
+    "title": "Modern SQL Data Warehouse",
+    "section": "Build highlights",
+    "text": "Build highlights\nCleaning sales amounts in Silver. Recalculate sales when the source value is missing, negative or inconsistent with price × quantity:\nCASE\n    WHEN sls_sales &lt;= 0 OR sls_sales IS NULL\n      OR sls_sales != ABS(sls_price) * sls_quantity\n    THEN ABS(sls_price) * sls_quantity\n    ELSE sls_sales\nEND AS sls_sales\nIntegrating two systems in Gold. CRM is treated as the master for gender, falling back to ERP:\nCASE\n    WHEN ci.cst_gndr IS NOT NULL AND ci.cst_gndr != 'N/A' THEN ci.cst_gndr\n    ELSE COALESCE(ca.gen, 'N/A')\nEND AS gender\nSurrogate keys. Gold dimensions generate their own keys with ROW_NUMBER() OVER (ORDER BY …), so the model doesn’t depend on source-system IDs."
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#live-output",
+    "href": "projects/sql-data-warehouse/index.html#live-output",
+    "title": "Modern SQL Data Warehouse",
+    "section": "Live output",
+    "text": "Live output\n\nA Power BI dashboard on the Gold star schema is in progress: revenue trend, top customers and products, and customer segments."
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#insights",
+    "href": "projects/sql-data-warehouse/index.html#insights",
+    "title": "Modern SQL Data Warehouse",
+    "section": "Insights",
+    "text": "Insights\nTo be added with the dashboard and analysis notebook."
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#what-id-do-next",
+    "href": "projects/sql-data-warehouse/index.html#what-id-do-next",
+    "title": "Modern SQL Data Warehouse",
+    "section": "What I’d do next",
+    "text": "What I’d do next\n\nAdd the analysis layer: a notebook answering revenue, customer and product questions on the Gold model\nAdd automated data quality tests: row counts, null and duplicate keys, fact-to-dimension integrity\nMove from full reloads to incremental loads, and log each load’s run time and row counts"
+  },
+  {
+    "objectID": "projects/sql-data-warehouse/index.html#where-this-shows-up-in-my-work",
+    "href": "projects/sql-data-warehouse/index.html#where-this-shows-up-in-my-work",
+    "title": "Modern SQL Data Warehouse",
+    "section": "Where this shows up in my work",
+    "text": "Where this shows up in my work\nThis mirrors the reporting-ready data structures and dimensional semantic models I design for enterprise financial reporting at KPMG, where consistent keys, validation rules and reconciled source data are what make Power BI reporting trustworthy."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Anand Kanagaraj",
+    "section": "",
+    "text": "BI & Analytics Delivery · Power BI · SQL · Azure · Master Data\nI turn business questions into governed data models, KPIs and reporting that finance and operations teams trust. Seven years across enterprise BI, financial reporting, data management and consulting, currently at KPMG Global Services. This site rebuilds that kind of work on public data, end to end, so you can see how I think and build.\nView projects About me LinkedIn"
+  },
+  {
+    "objectID": "index.html#featured-projects",
+    "href": "index.html#featured-projects",
+    "title": "Anand Kanagaraj",
+    "section": "Featured projects",
+    "text": "Featured projects\n\n\n\n\n\n\n\n\n\n\nModern SQL Data Warehouse\n\n\n\nSQL\n\nData Warehousing\n\nData Modeling\n\nData Quality\n\n\n\nMedallion-architecture warehouse in SQL Server that cleans and integrates CRM and ERP data into an analysis-ready star schema.\n\n\n\n\n\nNo matching items\n\nAll projects →"
+  },
+  {
+    "objectID": "apps/index.html",
+    "href": "apps/index.html",
+    "title": "Apps",
+    "section": "",
+    "text": "In development.\nA personal rebuild of the kind of MDM tooling I work with in enterprise finance: governed reference data with validation rules, maker/checker approval, a full audit trail of every change and role-based access. Built in Python and Streamlit with a Postgres back end, with a demo mode so you can click through it safely.\n\nScreenshot and “Open live app” button will go here once v1 is deployed.\n\n\n\n\n\n\n\nApps are hosted on Streamlit Community Cloud and sleep when idle. If an app shows a “wake up” screen, click the button and give it about 30 seconds."
+  },
+  {
+    "objectID": "apps/index.html#master-data-management-platform",
+    "href": "apps/index.html#master-data-management-platform",
+    "title": "Apps",
+    "section": "",
+    "text": "In development.\nA personal rebuild of the kind of MDM tooling I work with in enterprise finance: governed reference data with validation rules, maker/checker approval, a full audit trail of every change and role-based access. Built in Python and Streamlit with a Postgres back end, with a demo mode so you can click through it safely.\n\nScreenshot and “Open live app” button will go here once v1 is deployed.\n\n\n\n\n\n\n\nApps are hosted on Streamlit Community Cloud and sleep when idle. If an app shows a “wake up” screen, click the button and give it about 30 seconds."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m a Business Intelligence and analytics professional based in Bangalore, with over seven years across BI, enterprise financial reporting, data management, technology consulting and operations engineering.\nAt KPMG Global Services I work as the bridge between business stakeholders and the analytics team: turning business requirements into data and reporting requirements, KPI logic and Power BI solutions, and coordinating a three-member delivery team from requirements through to stakeholder feedback.\nMy path here is a little unusual. I started as a textile machinery engineer, moved into business through an MBA at IIM Visakhapatnam, spent two years in healthcare technology consulting, and now lead BI delivery. That mix is why I care about what a report is for, not just how it’s built."
+  },
+  {
+    "objectID": "about.html#what-i-do",
+    "href": "about.html#what-i-do",
+    "title": "About",
+    "section": "What I do",
+    "text": "What I do\n\nStakeholder & delivery management: requirements analysis, sprint planning, delivery tracking, client communication\nBusiness intelligence & reporting: Power BI, DAX, Power Query, KPI design, semantic and dimensional modeling, reporting automation\nData management & governance: SQL, data warehousing, data quality and validation, Master Data Management, Azure Databricks, Data Factory, Data Lake, Azure SQL\nDomains: finance transformation, insurance financial reporting, healthcare technology"
+  },
+  {
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "About",
+    "section": "Experience",
+    "text": "Experience\nKPMG Global Services · Assistant Manager, Digital Finance & Analytics · Sep 2024 – present Enterprise BI and analytics delivery for financial transformation engagements. Power BI reporting for financial statements, reconciliation and management analytics; dimensional semantic models and DAX for period, variance and multi-currency analysis; enterprise reporting architecture on Azure; a reusable Master Data Management application on Azure Databricks.\nCognizant Technology Solutions · Business Development Lead, Healthcare Technology Consulting · May 2022 – Aug 2024 Complex healthcare technology proposals across North America, the Middle East and APAC, including a $100M+ revenue cycle management SaaS pursuit. Automated leadership pipeline reporting in Power BI, cutting manual effort by about 50%.\nThe Lubrizol Corporation · Marketing Research Intern · Apr – May 2021 Market research on Indian textile digital printing through 30+ expert interviews.\nVoltas Limited · Service Engineer · Jul 2016 – Oct 2018 Installed and commissioned 50+ textile machinery systems and trained 100+ technicians."
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About",
+    "section": "Education",
+    "text": "Education\n\nMBA, Indian Institute of Management Visakhapatnam · 2020 – 2022\nB.Tech, Textile Technology, PSG College of Technology · 2013 – 2016"
+  },
+  {
+    "objectID": "about.html#certifications",
+    "href": "about.html#certifications",
+    "title": "About",
+    "section": "Certifications",
+    "text": "Certifications\nPower BI · PostgreSQL · Agile Project Management · Business Excel · Financial Analyst · APMP Foundation"
+  },
+  {
+    "objectID": "about.html#get-in-touch",
+    "href": "about.html#get-in-touch",
+    "title": "About",
+    "section": "Get in touch",
+    "text": "Get in touch\nLinkedIn GitHub"
+  },
+  {
+    "objectID": "dashboards/index.html",
+    "href": "dashboards/index.html",
+    "title": "Dashboards",
+    "section": "",
+    "text": "Every dashboard here is live: filter, drill down and hover the way you would in the tool itself. Each one links back to its project write-up.\n\nSales performance dashboard (Power BI) for the Modern SQL Data Warehouse is in progress.\n\n\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nModern SQL Data Warehouse\n\n\n\nSQL\n\nData Warehousing\n\nData Modeling\n\nData Quality\n\n\n\nMedallion-architecture warehouse in SQL Server that cleans and integrates CRM and ERP data into an analysis-ready star schema.\n\n\n\nDec 17, 2026\n\n\n\n\n\n\nNo matching items\n Back to top"
+  }
+]
