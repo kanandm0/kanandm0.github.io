@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -26,27 +26,7 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-@media print {
-  html {
-    color-scheme: light only;
-  }
-  html, body, pre, code {
-    background-color: transparent;
-  }
-  body, a, a:visited, blockquote {
-    color: black;
-  }
-  pre, code {
-    padding: 0;
-  }
-  p, h2, h3 {
-    orphans: 3;
-    widows: 3;
-  }
-  h2, h3, h4 {
-    page-break-after: avoid;
-  }
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -63,10 +43,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d4069bd8a83c40ce8469b85415ecd587.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-322b3576ad654c2efddea073d3854fed.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c64a93b2bfef1e1f77ab71b40f66d5f4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -291,10 +271,6 @@ One line on the question it answers. [Project write-up](../projects/<name>/index
           link.setAttribute("aria-describedby", describedBy.join(" "));
         }
       }
-      var opensNewContext = (link) => {
-        var target = (link.getAttribute("target") || "").toLowerCase();
-        return target !== "" && !["_self", "_parent", "_top"].includes(target);
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -309,18 +285,14 @@ One line on the question it answers. [Project write-up](../projects/<name>/index
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-            // an explicit target wins over the site-wide setting
-            if (link.getAttribute("target") === null) {
-              link.setAttribute("target", "_blank");
-            }
-            if (link.getAttribute("rel") === null && opensNewContext(link)) {
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
-        }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
         }
       }
       };
