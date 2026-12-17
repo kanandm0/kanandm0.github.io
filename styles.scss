@@ -53,3 +53,13 @@ img.diagram { background: #fff; border-radius: 8px; padding: .5rem; }
 .quarto-grid-item .card-img-top, .quarto-grid-item img.thumbnail-image { background: #fff; object-fit: contain; padding: .4rem; }
 .btn-outline-light { color: #d6dde6; border-color: #4a5a6c; }
 .btn-outline-light:hover { color: #0f1419; }
+
+// Articles
+.quarto-listing-default .quarto-post { border-bottom: 1px solid #243040; padding: 1.25rem 0; }
+.quarto-listing-default .quarto-post .listing-title { font-size: 1.3rem; }
+.quarto-listing-default .quarto-post .listing-title a,
+.quarto-listing-default .quarto-post a { color: $body-color; }
+.quarto-listing-default .quarto-post:hover .listing-title { color: $primary; }
+.quarto-listing-default .listing-date, .quarto-listing-default .listing-reading-time { color: $secondary; }
+.quarto-listing-default .listing-subtitle { color: $primary; }
+p code:not(.sourceCode), li code:not(.sourceCode) { background: #1c2631; color: #7fd8c9; }

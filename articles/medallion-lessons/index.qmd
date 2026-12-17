@@ -1,0 +1,31 @@
+---
+title: "Five lessons from building a medallion data warehouse"
+subtitle: "What Bronze, Silver and Gold layers actually buy you"
+description: "Practical takeaways from integrating CRM and ERP data into a star schema in SQL Server."
+date: 2026-12-17
+author: "Anand Kanagaraj"
+categories: [SQL, Data Warehousing, Data Modeling]
+draft: true
+---
+
+::: {.callout-note}
+Starter draft. Edit it in your own words, then remove `draft: true` from the front matter to publish.
+:::
+
+## Why I built it
+Two source systems (CRM and ERP) described the same customers and products differently. The goal was one trusted source for reporting. Full write-up: [Modern SQL Data Warehouse](../../projects/sql-data-warehouse/index.qmd).
+
+## 1. Keep Bronze raw
+...
+
+## 2. Put every cleaning rule in Silver
+...
+
+## 3. Model Gold for the questions people ask
+...
+
+## 4. Test data quality at each layer
+...
+
+## 5. Document the lineage
+...

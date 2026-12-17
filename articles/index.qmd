@@ -1,0 +1,16 @@
+---
+title: "Articles"
+subtitle: "Notes on data analytics, BI and data engineering: what I've learned building models, KPIs and pipelines."
+page-layout: full
+toc: false
+listing:
+  contents: "*/index.qmd"
+  type: default
+  sort: "date desc"
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  fields: [date, title, subtitle, description, categories, reading-time]
+  date-format: "MMM D, YYYY"
+  feed: true
+---
