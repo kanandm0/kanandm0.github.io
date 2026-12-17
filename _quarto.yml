@@ -21,6 +21,8 @@ website:
         href: dashboards/index.qmd
       - text: Apps
         href: apps/index.qmd
+      - text: Articles
+        href: articles/index.qmd
       - text: About
         href: about.qmd
     right:

@@ -1,0 +1,27 @@
+---
+# Copy this file to articles/<article-slug>/index.qmd and fill it in.
+# Remove `draft: true` when you're ready to publish.
+title: "Article title"
+subtitle: "Optional one-line subtitle"
+description: "One or two sentences: the problem and the takeaway. Shown on the Articles page."
+date: 2026-12-24
+author: "Anand Kanagaraj"
+categories: [Power BI, Data Modeling]
+draft: true
+---
+
+## The problem
+Open with the business question or the mistake teams commonly make.
+
+## What I did
+Walk through the approach. Short code snippets (SQL, DAX, Python) help:
+
+```sql
+SELECT ...
+```
+
+## What I learned
+2–4 takeaways a reader can apply.
+
+## Further reading
+- Related project on this site: [Project](../../projects/PROJECT/index.qmd)
