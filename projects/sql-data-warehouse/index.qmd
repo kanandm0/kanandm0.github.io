@@ -1,0 +1,118 @@
+---
+title: "Modern SQL Data Warehouse"
+description: "Medallion-architecture warehouse in SQL Server that cleans and integrates CRM and ERP data into an analysis-ready star schema."
+date: 2026-12-17
+image: images/Gold_Star_Schema.png
+categories: [SQL, Data Warehousing, Data Modeling, Data Quality]
+---
+
+::: {.project-links}
+[GitHub repo](https://github.com/kanandm0/sql-data-warehouse-project){.btn .btn-primary}
+[Dashboard (coming soon)](#live-output){.btn .btn-outline-light}
+:::
+
+::: {.glance}
+::: {}
+**Business question**
+Can sales, customer and product data from two separate systems be combined into one trusted source for reporting?
+:::
+::: {}
+**Data**
+CRM + ERP CSV extracts: ~60k sales lines, ~18k customers, ~400 products
+:::
+::: {}
+**Tools**
+SQL Server · T-SQL · stored procedures · views
+:::
+::: {}
+**Result**
+Bronze → Silver → Gold warehouse with a star schema ready for Power BI
+:::
+:::
+
+## Business problem
+
+Sales data lives in a CRM, while customer demographics, locations and the product catalogue live in an ERP. Each system has its own keys, formats and data quality problems, so any report that needs both means manual reconciliation in Excel. The business needs one consolidated, cleaned model that analysts and BI tools can query directly.
+
+## Data
+
+| Source | Tables | Notes |
+|---|---|---|
+| CRM | `cust_info`, `prd_info`, `sales_details` | Customer master, product history, order lines |
+| ERP | `CUST_AZ12`, `LOC_A101`, `PX_CAT_G1V2` | Birth date and gender, country, product categories |
+
+**Data quality issues found and fixed in the Silver layer**
+
+- Leading and trailing spaces in names and codes
+- Coded values (`M`, `F`, `S`, `R`) instead of readable labels, and inconsistent country codes (`US`, `USA`, `DE`)
+- Dates stored as integers, including zeros and malformed values
+- Sales amounts that didn't equal price × quantity, plus negative or missing prices
+- Duplicate customer records, resolved by keeping the latest
+
+## Architecture
+
+![Data flow: source CSVs land in Bronze, are cleaned in Silver and modeled in Gold](images/Data_Flow_Diagram.png){.diagram}
+
+| Layer | Purpose | Object type |
+|---|---|---|
+| **Bronze** | Raw copy of source files, no changes | Tables |
+| **Silver** | Cleaned, standardised and de-duplicated | Tables, loaded by `silver.load_silver` |
+| **Gold** | Business-ready star schema | Views |
+
+## Data model
+
+![Gold layer star schema](images/Gold_Star_Schema.png){.diagram}
+
+- **`gold.dim_customers`**: one row per customer, combining CRM and ERP attributes. CRM is the master for gender, with ERP as fallback.
+- **`gold.dim_products`**: current products only, enriched with category and sub-category.
+- **`gold.fact_sales`**: one row per order line, linked to both dimensions by surrogate keys.
+
+## Build highlights
+
+**Cleaning sales amounts in Silver.** Recalculate sales when the source value is missing, negative or inconsistent with price × quantity:
+
+```sql
+CASE
+    WHEN sls_sales <= 0 OR sls_sales IS NULL
+      OR sls_sales != ABS(sls_price) * sls_quantity
+    THEN ABS(sls_price) * sls_quantity
+    ELSE sls_sales
+END AS sls_sales
+```
+
+**Integrating two systems in Gold.** CRM is treated as the master for gender, falling back to ERP:
+
+```sql
+CASE
+    WHEN ci.cst_gndr IS NOT NULL AND ci.cst_gndr != 'N/A' THEN ci.cst_gndr
+    ELSE COALESCE(ca.gen, 'N/A')
+END AS gender
+```
+
+**Surrogate keys.** Gold dimensions generate their own keys with `ROW_NUMBER() OVER (ORDER BY …)`, so the model doesn't depend on source-system IDs.
+
+## Live output
+
+::: {.placeholder-box}
+A Power BI dashboard on the Gold star schema is in progress: revenue trend, top customers and products, and customer segments.
+:::
+
+<!-- When the dashboard is published, replace the box above with:
+::: {.embed-frame}
+<iframe title="Sales dashboard" src="PASTE-PUBLISH-TO-WEB-URL-HERE" allowfullscreen></iframe>
+:::
+-->
+
+## Insights
+
+*To be added with the dashboard and analysis notebook.*
+
+## What I'd do next
+
+- Add the analysis layer: a notebook answering revenue, customer and product questions on the Gold model
+- Add automated data quality tests: row counts, null and duplicate keys, fact-to-dimension integrity
+- Move from full reloads to incremental loads, and log each load's run time and row counts
+
+## Where this shows up in my work
+
+This mirrors the reporting-ready data structures and dimensional semantic models I design for enterprise financial reporting at KPMG, where consistent keys, validation rules and reconciled source data are what make Power BI reporting trustworthy.

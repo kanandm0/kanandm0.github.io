@@ -1,0 +1,48 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!_templates/"
+
+website:
+  title: "Anand Kanagaraj"
+  description: "BI & Analytics portfolio: data warehouses, Power BI dashboards, notebooks and data apps."
+  site-url: "https://kanandm0.github.io"
+  repo-url: "https://github.com/kanandm0/kanandm0.github.io"
+  open-graph: true
+  page-navigation: true
+  back-to-top-navigation: true
+  navbar:
+    left:
+      - text: Projects
+        href: projects/index.qmd
+      - text: Dashboards
+        href: dashboards/index.qmd
+      - text: Apps
+        href: apps/index.qmd
+      - text: About
+        href: about.qmd
+    right:
+      - icon: github
+        href: https://github.com/kanandm0
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/anandkanagaraj-37841a23
+        aria-label: LinkedIn
+  page-footer:
+    left: "© 2026 Anand Kanagaraj"
+    right: "Built with [Quarto](https://quarto.org) · Hosted on GitHub Pages"
+
+format:
+  html:
+    theme:
+      - darkly
+      - styles.scss
+    toc: true
+    toc-location: right
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github-dark
+    smooth-scroll: true
+    link-external-newwindow: true

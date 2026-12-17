@@ -1,0 +1,37 @@
+---
+title: ""
+page-layout: full
+toc: false
+listing:
+  id: featured
+  contents: projects/*/index.qmd
+  type: grid
+  grid-columns: 3
+  max-items: 3
+  sort: "date desc"
+  fields: [image, title, description, categories]
+  image-height: 180px
+---
+
+::: {.hero}
+# Anand Kanagaraj
+
+[BI & Analytics Delivery · Power BI · SQL · Azure · Master Data]{.tagline}
+
+[I turn business questions into governed data models, KPIs and reporting that finance and operations teams trust. Seven years across enterprise BI, financial reporting, data management and consulting, currently at KPMG Global Services. This site rebuilds that kind of work on public data, end to end, so you can see how I think and build.]{.lead}
+
+[View projects](projects/index.qmd){.btn .btn-primary}
+[About me](about.qmd){.btn .btn-outline-light}
+[LinkedIn](https://www.linkedin.com/in/anandkanagaraj-37841a23){.btn .btn-outline-light}
+:::
+
+::: {.skills}
+[Power BI]{} [DAX]{} [Power Query]{} [SQL]{} [Data Warehousing]{} [Dimensional Modeling]{} [Azure Databricks]{} [Azure Data Factory]{} [Python]{} [Master Data Management]{} [Data Quality]{} [KPI Design]{}
+:::
+
+## Featured projects
+
+::: {#featured}
+:::
+
+[All projects →](projects/index.qmd)

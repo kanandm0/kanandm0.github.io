@@ -1,0 +1,16 @@
+---
+title: "Projects"
+subtitle: "One new analytics project every week: data engineering, BI, notebooks and apps."
+page-layout: full
+toc: false
+listing:
+  contents: "*/index.qmd"
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  fields: [image, date, title, description, categories]
+  image-height: 180px
+---

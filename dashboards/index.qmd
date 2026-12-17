@@ -1,0 +1,21 @@
+---
+title: "Dashboards"
+subtitle: "Interactive Power BI and Tableau dashboards from my projects."
+toc: false
+---
+
+Every dashboard here is live: filter, drill down and hover the way you would in the tool itself. Each one links back to its project write-up.
+
+::: {.placeholder-box}
+**Sales performance dashboard** (Power BI) for the [Modern SQL Data Warehouse](../projects/sql-data-warehouse/index.qmd) is in progress.
+:::
+
+<!-- Add each dashboard like this:
+
+### Dashboard title
+One line on the question it answers. [Project write-up](../projects/<name>/index.qmd)
+
+::: {.embed-frame}
+<iframe title="Dashboard title" src="PASTE-EMBED-URL" allowfullscreen></iframe>
+:::
+-->

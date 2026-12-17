@@ -1,0 +1,19 @@
+---
+title: "Apps"
+subtitle: "Interactive Python data apps."
+toc: false
+---
+
+## Master Data Management platform
+
+*In development.*
+
+A personal rebuild of the kind of MDM tooling I work with in enterprise finance: governed reference data with validation rules, maker/checker approval, a full audit trail of every change and role-based access. Built in Python and Streamlit with a Postgres back end, with a demo mode so you can click through it safely.
+
+::: {.placeholder-box}
+Screenshot and "Open live app" button will go here once v1 is deployed.
+:::
+
+::: {.callout-note appearance="simple"}
+Apps are hosted on Streamlit Community Cloud and sleep when idle. If an app shows a "wake up" screen, click the button and give it about 30 seconds.
+:::

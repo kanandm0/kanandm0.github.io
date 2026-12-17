@@ -1,0 +1,49 @@
+---
+title: "About"
+toc: true
+---
+
+I'm a Business Intelligence and analytics professional based in Bangalore, with over seven years across BI, enterprise financial reporting, data management, technology consulting and operations engineering.
+
+At **KPMG Global Services** I work as the bridge between business stakeholders and the analytics team: turning business requirements into data and reporting requirements, KPI logic and Power BI solutions, and coordinating a three-member delivery team from requirements through to stakeholder feedback.
+
+My path here is a little unusual. I started as a textile machinery engineer, moved into business through an MBA at IIM Visakhapatnam, spent two years in healthcare technology consulting, and now lead BI delivery. That mix is why I care about what a report is *for*, not just how it's built.
+
+## What I do
+
+- **Stakeholder & delivery management:** requirements analysis, sprint planning, delivery tracking, client communication
+- **Business intelligence & reporting:** Power BI, DAX, Power Query, KPI design, semantic and dimensional modeling, reporting automation
+- **Data management & governance:** SQL, data warehousing, data quality and validation, Master Data Management, Azure Databricks, Data Factory, Data Lake, Azure SQL
+- **Domains:** finance transformation, insurance financial reporting, healthcare technology
+
+## Experience
+
+**KPMG Global Services** · Assistant Manager, Digital Finance & Analytics · *Sep 2024 – present*
+Enterprise BI and analytics delivery for financial transformation engagements. Power BI reporting for financial statements, reconciliation and management analytics; dimensional semantic models and DAX for period, variance and multi-currency analysis; enterprise reporting architecture on Azure; a reusable Master Data Management application on Azure Databricks.
+
+**Cognizant Technology Solutions** · Business Development Lead, Healthcare Technology Consulting · *May 2022 – Aug 2024*
+Complex healthcare technology proposals across North America, the Middle East and APAC, including a $100M+ revenue cycle management SaaS pursuit. Automated leadership pipeline reporting in Power BI, cutting manual effort by about 50%.
+
+**The Lubrizol Corporation** · Marketing Research Intern · *Apr – May 2021*
+Market research on Indian textile digital printing through 30+ expert interviews.
+
+**Voltas Limited** · Service Engineer · *Jul 2016 – Oct 2018*
+Installed and commissioned 50+ textile machinery systems and trained 100+ technicians.
+
+## Education
+
+- **MBA**, Indian Institute of Management Visakhapatnam · 2020 – 2022
+- **B.Tech, Textile Technology**, PSG College of Technology · 2013 – 2016
+
+## Certifications
+
+Power BI · PostgreSQL · Agile Project Management · Business Excel · Financial Analyst · APMP Foundation
+
+## Get in touch
+
+[LinkedIn](https://www.linkedin.com/in/anandkanagaraj-37841a23){.btn .btn-primary}
+[GitHub](https://github.com/kanandm0){.btn .btn-outline-light}
+
+<!-- To add a downloadable resume: put a version without your phone number at assets/resume.pdf and uncomment:
+[Download resume (PDF)](assets/resume.pdf){.btn .btn-outline-light}
+-->

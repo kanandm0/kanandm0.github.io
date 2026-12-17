@@ -1,0 +1,63 @@
+---
+# Copy this file to projects/<project-name>/index.qmd and fill it in.
+title: "Project title"
+description: "One-line outcome: what you built and why it matters."
+date: 2026-12-24
+image: images/thumbnail.png
+categories: [Power BI, SQL]
+---
+
+::: {.project-links}
+[GitHub repo](https://github.com/kanandm0/REPO){.btn .btn-primary}
+[Live dashboard](#live-output){.btn .btn-outline-light}
+:::
+
+::: {.glance}
+::: {}
+**Business question**
+...
+:::
+::: {}
+**Data**
+...
+:::
+::: {}
+**Tools**
+...
+:::
+::: {}
+**Result**
+...
+:::
+:::
+
+## Business problem
+3–5 sentences, the way a stakeholder would ask it.
+
+## Data
+Sources, volume, data quality issues found.
+
+## Architecture
+![Architecture](images/architecture.png){.diagram}
+
+## Data model
+Star schema image and a short data dictionary.
+
+## Build highlights
+2–3 short code snippets (SQL, DAX or Python) with one line each on why they matter.
+
+## Live output
+Power BI / Tableau embed:
+
+::: {.embed-frame}
+<iframe title="Dashboard" src="PASTE-EMBED-URL" allowfullscreen></iframe>
+:::
+
+## Insights
+3–5 findings a business user would act on.
+
+## What I'd do next
+Limits and next steps.
+
+## Where this shows up in my work
+Which resume skill or engagement this mirrors.
